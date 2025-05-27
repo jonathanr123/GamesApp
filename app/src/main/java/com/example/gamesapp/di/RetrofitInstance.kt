@@ -1,7 +1,7 @@
 package com.example.gamesapp.di
 
-import com.example.gamesapp.BuildConfig
 import com.example.gamesapp.data.services.RawgApiService
+import com.facebook.shimmer.BuildConfig
 import com.google.gson.GsonBuilder
 import dagger.Module
 import dagger.Provides
