@@ -3,13 +3,12 @@ package com.example.gamesapp.ui.view
 import android.content.res.Configuration
 import android.os.Bundle
 import android.text.Editable
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -18,27 +17,26 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.gamesapp.R
 import com.example.gamesapp.databinding.FragmentSearchBinding
-import com.example.gamesapp.utils.RawgApiResult
-import com.example.gamesapp.utils.gone
-import com.example.gamesapp.utils.visible
 import com.example.gamesapp.ui.view.adapters.AllGamesListAdapter
 import com.example.gamesapp.ui.view.adapters.SearchListAdapter
 import com.example.gamesapp.ui.viewmodel.SearchViewModel
+import com.example.gamesapp.utils.RawgApiResult
+import com.example.gamesapp.utils.gone
 import com.example.gamesapp.utils.setColorSwipe
+import com.example.gamesapp.utils.visible
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-@AndroidEntryPoint
 class SearchFragment : Fragment() {
 
     // Properties
     private lateinit var binding: FragmentSearchBinding
-    private val searchViewModel: SearchViewModel by activityViewModels()
+    private val searchViewModel by viewModel<SearchViewModel>()
 
     private lateinit var rvAllGames: RecyclerView
     private val adapterAllGames = AllGamesListAdapter()

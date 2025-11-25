@@ -12,9 +12,11 @@ import com.example.gamesapp.utils.RawgData
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
-import javax.inject.Inject
 
-class RawgRepository @Inject constructor(private val apiService: RawgApiService, private val db: GamesDB) {
+class RawgRepository(
+    private val apiService: RawgApiService,
+    private val db: GamesDB
+) {
 
     // Get a list of creators of the game specific from the Rawg API
     suspend fun getListOfGameCreators(id: Int?): Flow<RawgApiResult<RawgData<List<Creators>>>> = flow {

@@ -12,15 +12,17 @@ import com.example.gamesapp.data.model.Games
 import com.example.gamesapp.data.repository.RawgRepository
 import com.example.gamesapp.utils.RawgApiResult
 import com.example.gamesapp.utils.RawgData
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
-import java.lang.Exception
-import javax.inject.Inject
 
-@HiltViewModel
-class SearchViewModel @Inject constructor(private val repository: RawgRepository) : ViewModel() {
+class SearchViewModel(
+    private val repository: RawgRepository
+) : ViewModel() {
 
     // LiveData to observe the state of the response from the repository and update the UI
     private val _gamesSearch: MutableLiveData<RawgApiResult<RawgData<List<Games>>>> =

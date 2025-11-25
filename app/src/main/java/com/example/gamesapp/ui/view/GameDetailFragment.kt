@@ -1,32 +1,33 @@
 package com.example.gamesapp.ui.view
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.gamesapp.R
-import com.example.gamesapp.databinding.FragmentGameDetailBinding
 import com.example.gamesapp.data.model.Games
+import com.example.gamesapp.databinding.FragmentGameDetailBinding
 import com.example.gamesapp.ui.view.adapters.CreatorListAdapter
-import com.example.gamesapp.utils.*
 import com.example.gamesapp.ui.view.adapters.ScreenshotListAdapter
 import com.example.gamesapp.ui.viewmodel.GameDetailViewModel
+import com.example.gamesapp.utils.RawgApiResult
+import com.example.gamesapp.utils.convertDate
+import com.example.gamesapp.utils.gone
+import com.example.gamesapp.utils.visible
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import dagger.hilt.android.AndroidEntryPoint
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-@AndroidEntryPoint
 class GameDetailFragment : Fragment() {
 
     // Properties
     private lateinit var binding: FragmentGameDetailBinding
-    private val gameDetailViewModel: GameDetailViewModel by activityViewModels()
+    private val gameDetailViewModel by viewModel<GameDetailViewModel>()
     private var gameReceived: Games? = null
 
     private lateinit var rvScreenshot: RecyclerView

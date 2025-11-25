@@ -1,13 +1,12 @@
 package com.example.gamesapp.ui.view
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.gamesapp.R
 import com.example.gamesapp.databinding.FragmentVideosBinding
@@ -17,15 +16,13 @@ import com.example.gamesapp.ui.viewmodel.VideosViewModel
 import com.example.gamesapp.utils.ExoPlayerRecyclerView
 import com.example.gamesapp.utils.visible
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import dagger.hilt.android.AndroidEntryPoint
-import java.util.ArrayList
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-@AndroidEntryPoint
 class VideosFragment : Fragment() {
 
     // Properties
     private lateinit var binding: FragmentVideosBinding
-    private val videosViewModel: VideosViewModel by activityViewModels()
+    private val videosViewModel by viewModel<VideosViewModel>()
 
     private lateinit var rvVideos: ExoPlayerRecyclerView
     private val adapterVideos = MediaRecyclerAdapter()

@@ -3,13 +3,12 @@ package com.example.gamesapp.ui.view
 import android.annotation.SuppressLint
 import android.content.res.Configuration
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.gamesapp.R
@@ -19,14 +18,13 @@ import com.example.gamesapp.ui.viewmodel.FavoritesViewModel
 import com.example.gamesapp.utils.gone
 import com.example.gamesapp.utils.visible
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import dagger.hilt.android.AndroidEntryPoint
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-@AndroidEntryPoint
 class FavoritesFragment : Fragment() {
 
     // Properties
     private lateinit var binding: FragmentFavoritesBinding
-    private val favoritesViewModel: FavoritesViewModel by activityViewModels()
+    private val favoritesViewModel by viewModel<FavoritesViewModel>()
 
     private lateinit var rvFavorites: RecyclerView
     private val adapterFavorites = FavoriteGameListAdapter()

@@ -10,16 +10,15 @@ import com.example.gamesapp.data.repository.RawgRepository
 import com.example.gamesapp.domain.model.UserProfileItem
 import com.example.gamesapp.utils.RawgApiResult
 import com.example.gamesapp.utils.RawgData
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
-import java.lang.Exception
-import javax.inject.Inject
 
-@HiltViewModel
-class HomeViewModel @Inject constructor(private val repository: RawgRepository, private val dataStore: DataStoreManager) : ViewModel() {
+class HomeViewModel(
+    private val repository: RawgRepository,
+    private val dataStore: DataStoreManager
+) : ViewModel() {
 
     // LiveData to observe the state of the response from the repository and update the UI
     private val _gamesPopular: MutableLiveData<RawgApiResult<RawgData<List<Games>>>> =

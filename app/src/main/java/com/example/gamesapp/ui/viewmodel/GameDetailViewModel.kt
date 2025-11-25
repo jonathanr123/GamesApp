@@ -10,15 +10,13 @@ import com.example.gamesapp.data.model.Games
 import com.example.gamesapp.data.repository.RawgRepository
 import com.example.gamesapp.utils.RawgApiResult
 import com.example.gamesapp.utils.RawgData
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
-import java.lang.Exception
-import javax.inject.Inject
 
-@HiltViewModel
-class GameDetailViewModel @Inject constructor(private val repository: RawgRepository) : ViewModel() {
+class GameDetailViewModel(
+    private val repository: RawgRepository
+) : ViewModel() {
 
     private val _gameSelected: MutableLiveData<Games?> = MutableLiveData()
     val gameSelected: LiveData<Games?> = _gameSelected

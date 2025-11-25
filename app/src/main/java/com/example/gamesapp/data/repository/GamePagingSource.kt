@@ -4,9 +4,8 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.example.gamesapp.data.model.Games
 import com.example.gamesapp.data.services.RawgApiService
-import javax.inject.Inject
 
-class GamePagingSource  @Inject constructor(
+class GamePagingSource(
     private val apiService: RawgApiService
     ) : PagingSource<Int, Games>() {
     override suspend fun load(
