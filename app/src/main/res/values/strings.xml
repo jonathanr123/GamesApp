@@ -33,4 +33,8 @@
     <string name="input_username_dialog">Username</string>
     <string name="button_dialog">Confirm</string>
     <string name="snackbar_internet">Oops, No internet access!</string>
+    <string name="tv_title_section_trending">New and Trending</string>
+    <string name="tv_title_section_last_year">Last Year</string>
+    <string name="tv_title_section_battle_royale">Battle Royale</string>
+    <string name="tv_title_section_by_ubisoft">By Ubisoft Entertainment</string>
 </resources>

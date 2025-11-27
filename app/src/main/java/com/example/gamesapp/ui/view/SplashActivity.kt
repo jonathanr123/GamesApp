@@ -28,14 +28,17 @@ class SplashActivity : AppCompatActivity() {
         // Add animation on the splash screen
         setAnimation()
 
+        val isFfCompose = true
         // Coroutine to start MainActivity and finish SplashActivity
         CoroutineScope(Dispatchers.Main).launch {
 
             // delay of two seconds before going to next screen
             delay(2000)
 
-            startActivity(Intent(this@SplashActivity, MainActivity::class.java))
-
+            when (isFfCompose) {
+                true -> startActivity(Intent(this@SplashActivity, MainComposeActivity::class.java))
+                false -> startActivity(Intent(this@SplashActivity, MainActivity::class.java))
+            }
             finish()
         }
     }
