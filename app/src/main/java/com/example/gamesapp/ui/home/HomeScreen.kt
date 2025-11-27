@@ -20,10 +20,9 @@ import androidx.navigation.compose.rememberNavController
 import com.example.gamesapp.R
 import com.example.gamesapp.theme.BlackBackground
 import com.example.gamesapp.ui.composables.CardGameType
-import com.example.gamesapp.ui.composables.GamesHorizontalList
+import com.example.gamesapp.ui.composables.GamesZoomHorizontalList
 import com.example.gamesapp.ui.composables.listNewGames
 import com.example.gamesapp.ui.view.BottomNavigationBar
-import com.example.gamesapp.ui.viewmodel.HomeViewModel
 
 @Composable
 fun HomeScreen(navController: NavHostController, viewModel: HomeV2ViewModel) {
@@ -67,7 +66,7 @@ fun HomeView(
         when (homeUiModel.listGamesMostPopular) {
             is GamesUiState.Success -> {
                 item {
-                    GamesHorizontalList(
+                    GamesZoomHorizontalList(
                         titleSection = stringResource(R.string.tv_title_section_games),
                         listGames = homeUiModel.listGamesMostPopular.games,
                         cardGameType = CardGameType.TopCard
@@ -82,7 +81,7 @@ fun HomeView(
         when (homeUiModel.listGamesTrending) {
             is GamesUiState.Success -> {
                 item {
-                    GamesHorizontalList(
+                    GamesZoomHorizontalList(
                         titleSection = stringResource(R.string.tv_title_section_trending),
                         listGames = homeUiModel.listGamesTrending.games,
                         cardGameType = CardGameType.LargeCard
@@ -97,7 +96,7 @@ fun HomeView(
         when (homeUiModel.listGamesLastYear) {
             is GamesUiState.Success -> {
                 item {
-                    GamesHorizontalList(
+                    GamesZoomHorizontalList(
                         titleSection = stringResource(R.string.tv_title_section_last_year),
                         listGames = homeUiModel.listGamesLastYear.games,
                         cardGameType = CardGameType.SmallCard
@@ -112,7 +111,7 @@ fun HomeView(
         when (homeUiModel.listGamesBattleRoyal) {
             is GamesUiState.Success -> {
                 item {
-                    GamesHorizontalList(
+                    GamesZoomHorizontalList(
                         titleSection = stringResource(R.string.tv_title_section_battle_royale),
                         listGames = homeUiModel.listGamesBattleRoyal.games,
                         cardGameType = CardGameType.SmallCard
@@ -127,7 +126,7 @@ fun HomeView(
         when (homeUiModel.listGamesPublisher) {
             is GamesUiState.Success -> {
                 item {
-                    GamesHorizontalList(
+                    GamesZoomHorizontalList(
                         titleSection = stringResource(R.string.tv_title_section_by_ubisoft),
                         listGames = homeUiModel.listGamesPublisher.games,
                         cardGameType = CardGameType.SmallCard
